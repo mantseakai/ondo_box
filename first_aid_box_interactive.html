@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Aid Box Contents - Ondo Health & Safety</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #f8f9fa;
+            color: red;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .instruction {
+            background: #FFF3CD;
+            border-left: 5px solid #FFC107;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .instruction h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .instruction p {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .box-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .box-image-section {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .box-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: #f0f0f0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #666;
+            min-height: 400px;
+        }
+
+        .items-grid {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .items-grid h2 {
+            color: #E31E24;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .item-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .item-card:hover {
+            border-color: #E31E24;
+            box-shadow: 0 5px 15px rgba(227, 30, 36, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .item-card.active {
+            border-color: #E31E24;
+            background: #FFF5F5;
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .item-icon {
+            width: 50px;
+            height: 50px;
+            background: #E31E24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .item-title {
+            flex: 1;
+        }
+
+        .item-title h3 {
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .item-quantity {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .item-description {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            display: none;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .item-card:hover .item-description {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .usage-tag {
+            display: inline-block;
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid #E31E24;
+        }
+
+        .footer h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .emergency-section {
+            background: #FFEBEE;
+            border: 2px solid #E31E24;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .emergency-section h3 {
+            color: #E31E24;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .emergency-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #E31E24;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .box-container {
+                flex-direction: column;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+
+        .search-box {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #E31E24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <!-- Placeholder for logo - replace src with actual logo path -->
+            <img src="ondo_logo.png" alt="Ondo Health & Safety Logo" class="logo" onerror="this.style.display='none'">
+            <h1>First Aid Box Contents</h1>
+            <p>Interactive Guide to Emergency Supplies</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Instructions -->
+            <div class="instruction">
+                <h3>How to Use This Guide</h3>
+                <p>Hover over or tap any item below to see its description and usage instructions. In an emergency, quickly scan through to find what you need.</p>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for an item (e.g., bandage, scissors, gloves)..." onkeyup="searchItems()">
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="emergency-section">
+                <h3>Emergency Numbers</h3>
+                <p>Ghana National Ambulance Service</p>
+                <div class="emergency-number">191 / 193</div>
+                <p style="margin-top: 10px;">Ondo Emergency Hotline: <strong>0243 841 172</strong></p>
+            </div>
+
+            <!-- Box and Items Container -->
+            <div class="box-container">
+                <!-- First Aid Box Image -->
+                <div class="box-image-section">
+                    <div class="box-image">
+                        <!-- Placeholder for first aid box image - replace src with actual image path -->
+                        <img src="first_aid_box.png" alt="First Aid Box" style="max-width: 100%; height: auto; " onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+                <!-- Items List -->
+                <div class="items-grid">
+                    <h2>Box Contents (60+ Items)</h2>
+                    
+                    <!-- Item 1 -->
+                    <div class="item-card" data-keywords="alcohol pad wipe antiseptic clean">
+                        <div class="item-header">
+                            <div class="item-icon">1</div>
+                            <div class="item-title">
+                                <h3>Alcohol Pads</h3>
+                                <span class="item-quantity">20 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Used to clean and disinfect skin before applying bandages or treating minor cuts and scrapes. Helps prevent infection by killing bacteria on the skin surface.
+                            <div class="usage-tag">Wound Cleaning</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="item-card" data-keywords="soap wipe clean hand hygiene">
+                        <div class="item-header">
+                            <div class="item-icon">2</div>
+                            <div class="item-title">
+                                <h3>Soap Wipes</h3>
+                                <span class="item-quantity">9 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> For hand hygiene and cleaning wounds when water is not available. Essential for maintaining cleanliness before and after treating injuries to prevent contamination.
+                            <div class="usage-tag">Hand Hygiene</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="item-card" data-keywords="plaster bandaid adhesive bandage cut">
+                        <div class="item-header">
+                            <div class="item-icon">3</div>
+                            <div class="item-title">
+                                <h3>Adhesive Plasters (Band-Aids)</h3>
+                                <span class="item-quantity">100 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> For covering small cuts, blisters, and minor wounds. Protects injuries from dirt and bacteria while allowing healing. Available in various sizes for different wound types.
+                            <div class="usage-tag">Minor Cuts</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="item-card" data-keywords="gauze pad sterile wound dressing">
+                        <div class="item-header">
+                            <div class="item-icon">4</div>
+                            <div class="item-title">
+                                <h3>Sterile Gauze Pads (5x5cm)</h3>
+                                <span class="item-quantity">4 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Absorbent pads for cleaning wounds and applying pressure to stop bleeding. Can be used as primary dressing for small to medium wounds. Sterile packaging ensures cleanliness.
+                            <div class="usage-tag">Bleeding Control</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="item-card" data-keywords="gauze pad sterile wound dressing medium">
+                        <div class="item-header">
+                            <div class="item-icon">5</div>
+                            <div class="item-title">
+                                <h3>Sterile Gauze Pads (7.5x7.5cm)</h3>
+                                <span class="item-quantity">4 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Medium-sized absorbent pads for larger wounds. Ideal for applying pressure to control bleeding and as a primary wound dressing. Can be secured with medical tape.
+                            <div class="usage-tag">Moderate Wounds</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="item-card" data-keywords="gauze pad sterile wound dressing large">
+                        <div class="item-header">
+                            <div class="item-icon">6</div>
+                            <div class="item-title">
+                                <h3>Sterile Gauze Pads (10x10cm)</h3>
+                                <span class="item-quantity">4 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Large absorbent pads for significant wounds or injuries. Excellent for controlling heavy bleeding and covering extensive abrasions. Highly absorbent and sterile.
+                            <div class="usage-tag">Large Wounds</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 7 -->
+                    <div class="item-card" data-keywords="eye pad sterile vision injury">
+                        <div class="item-header">
+                            <div class="item-icon">7</div>
+                            <div class="item-title">
+                                <h3>Sterile Eye Pads</h3>
+                                <span class="item-quantity">4 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Specialized pads for eye injuries. Soft and gentle, designed to protect injured eyes without applying pressure. Cover with loose bandage and seek immediate medical attention.
+                            <div class="usage-tag">Eye Protection</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 8 -->
+                    <div class="item-card" data-keywords="abdominal pad sterile large wound">
+                        <div class="item-header">
+                            <div class="item-icon">8</div>
+                            <div class="item-title">
+                                <h3>Sterile Abdominal Pads 5"x9"</h3>
+                                <span class="item-quantity">2 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Extra-large pads for serious injuries, particularly to the abdomen or chest. Highly absorbent for severe bleeding. Apply with gentle pressure and seek emergency help immediately.
+                            <div class="usage-tag">Major Trauma</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 9 -->
+                    <div class="item-card" data-keywords="burn dressing sterile thermal injury">
+                        <div class="item-header">
+                            <div class="item-icon">9</div>
+                            <div class="item-title">
+                                <h3>Burn Dressing 40x60cm</h3>
+                                <span class="item-quantity">1 piece</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Specialized non-stick dressing for burn injuries. Cools and protects burned skin, prevents contamination, and doesn't adhere to wounds. For serious burns, seek immediate medical care.
+                            <div class="usage-tag">Burn Treatment</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 10 -->
+                    <div class="item-card" data-keywords="conforming bandage roll wrap secure">
+                        <div class="item-header">
+                            <div class="item-icon">10</div>
+                            <div class="item-title">
+                                <h3>Conforming Bandage 4cm x 4m</h3>
+                                <span class="item-quantity">8 rolls</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Stretchy bandages that conform to body contours. Used to secure dressings, provide light support, and hold gauze pads in place. Ideal for fingers, hands, and awkward areas.
+                            <div class="usage-tag">Securing Dressings</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 11 -->
+                    <div class="item-card" data-keywords="conforming bandage roll wrap medium">
+                        <div class="item-header">
+                            <div class="item-icon">11</div>
+                            <div class="item-title">
+                                <h3>Conforming Bandage 6cm x 4m</h3>
+                                <span class="item-quantity">6 rolls</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Medium-width conforming bandages for securing dressings on arms, legs, and larger body areas. Provides comfortable, flexible support without restricting movement.
+                            <div class="usage-tag">Medium Support</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 12 -->
+                    <div class="item-card" data-keywords="conforming bandage roll wrap large">
+                        <div class="item-header">
+                            <div class="item-icon">12</div>
+                            <div class="item-title">
+                                <h3>Conforming Bandage 8cm x 4m</h3>
+                                <span class="item-quantity">2 rolls</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Wide conforming bandages for large body areas like chest, abdomen, and thighs. Provides secure coverage and support for extensive wounds or dressings.
+                            <div class="usage-tag">Large Coverage</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 13 -->
+                    <div class="item-card" data-keywords="first aid bandage middle medium support">
+                        <div class="item-header">
+                            <div class="item-icon">13</div>
+                            <div class="item-title">
+                                <h3>First Aid Bandage, Middle</h3>
+                                <span class="item-quantity">1 roll</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Versatile elastic bandage for general use. Provides moderate compression and support for sprains, strains, and securing splints. Can be used for various injuries.
+                            <div class="usage-tag">General Support</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 14 -->
+                    <div class="item-card" data-keywords="first aid bandage large support compression">
+                        <div class="item-header">
+                            <div class="item-icon">14</div>
+                            <div class="item-title">
+                                <h3>First Aid Bandage, Large</h3>
+                                <span class="item-quantity">1 roll</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Wide elastic bandage for providing strong support and compression to large joints (knee, thigh, shoulder). Helps reduce swelling and provides stability.
+                            <div class="usage-tag">Strong Support</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 15 -->
+                    <div class="item-card" data-keywords="cotton crepe bandage elastic support">
+                        <div class="item-header">
+                            <div class="item-icon">15</div>
+                            <div class="item-title">
+                                <h3>Cotton Crepe Bandage 7.5cm x 4.5m</h3>
+                                <span class="item-quantity">2 rolls</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Breathable elastic bandages for compression and support. Ideal for sprains, strains, and joint support. Provides firm but comfortable compression to reduce swelling.
+                            <div class="usage-tag">Sprains/Strains</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 16 -->
+                    <div class="item-card" data-keywords="triangular bandage sling arm support">
+                        <div class="item-header">
+                            <div class="item-icon">16</div>
+                            <div class="item-title">
+                                <h3>Triangular Bandage</h3>
+                                <span class="item-quantity">2 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Multi-purpose cloth bandage. Most commonly used to create arm slings for shoulder, arm, or collarbone injuries. Can also be folded to create pressure bandages or secure splints.
+                            <div class="usage-tag">Slings/Immobilization</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 17 -->
+                    <div class="item-card" data-keywords="cotton ball swab cleaning wound">
+                        <div class="item-header">
+                            <div class="item-icon">17</div>
+                            <div class="item-title">
+                                <h3>Cotton Balls</h3>
+                                <span class="item-quantity">20 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> For gentle cleaning of wounds, applying antiseptic solutions, and absorbing blood or fluids. Soft and absorbent for delicate areas. Can be used with alcohol or antiseptic wipes.
+                            <div class="usage-tag">Wound Cleaning</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 18 -->
+                    <div class="item-card" data-keywords="surgical tape adhesive secure medical">
+                        <div class="item-header">
+                            <div class="item-icon">18</div>
+                            <div class="item-title">
+                                <h3>Surgical Tape 1.25cm x 5m</h3>
+                                <span class="item-quantity">2 rolls</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Medical-grade adhesive tape for securing dressings and bandages. Gentle on skin but provides strong hold. Narrow width ideal for small dressings and securing tubes.
+                            <div class="usage-tag">Securing Dressings</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 19 -->
+                    <div class="item-card" data-keywords="surgical tape adhesive secure medical wide">
+                        <div class="item-header">
+                            <div class="item-icon">19</div>
+                            <div class="item-title">
+                                <h3>Surgical Tape 2.5cm x 5m</h3>
+                                <span class="item-quantity">1 roll</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Wide medical tape for securing larger dressings and bandages. Provides strong adhesion while remaining breathable. Ideal for chest or abdominal dressings.
+                            <div class="usage-tag">Large Dressings</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 20 -->
+                    <div class="item-card" data-keywords="content list inventory checklist">
+                        <div class="item-header">
+                            <div class="item-icon">20</div>
+                            <div class="item-title">
+                                <h3>Content List</h3>
+                                <span class="item-quantity">1 piece</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Complete inventory of all items in the first aid box. Check regularly to ensure all supplies are present and not expired. Report missing items for restocking.
+                            <div class="usage-tag">Reference</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 21 -->
+                    <div class="item-card" data-keywords="first aid guide manual instructions book">
+                        <div class="item-header">
+                            <div class="item-icon">21</div>
+                            <div class="item-title">
+                                <h3>First Aid Guide</h3>
+                                <span class="item-quantity">1 piece</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Step-by-step instructions for handling common emergencies. Includes CPR instructions, bleeding control, burns, fractures, and more. Keep accessible and review regularly.
+                            <div class="usage-tag">Instructions</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 22 -->
+                    <div class="item-card" data-keywords="gloves pvc latex-free protection ppe">
+                        <div class="item-header">
+                            <div class="item-icon">22</div>
+                            <div class="item-title">
+                                <h3>PVC Gloves (Large, Pair)</h3>
+                                <span class="item-quantity">1 pair</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Protective gloves to prevent contamination when treating wounds. Latex-free to avoid allergic reactions. Always wear gloves when handling blood or bodily fluids.
+                            <div class="usage-tag">Personal Protection</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 23 -->
+                    <div class="item-card" data-keywords="tweezer splinter remove tool">
+                        <div class="item-header">
+                            <div class="item-icon">23</div>
+                            <div class="item-title">
+                                <h3>Plastic Tweezers</h3>
+                                <span class="item-quantity">2 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> For removing splinters, small debris, or foreign objects from wounds. Sterilize before use with alcohol pad. Gentle and precise for delicate removal tasks.
+                            <div class="usage-tag">Foreign Object Removal</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 24 -->
+                    <div class="item-card" data-keywords="scissors cutting bandage dressing tool">
+                        <div class="item-header">
+                            <div class="item-icon">24</div>
+                            <div class="item-title">
+                                <h3>Dressing Scissors</h3>
+                                <span class="item-quantity">1 piece</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Blunt-tipped medical scissors for cutting bandages, tape, and clothing. Angled blades allow safe cutting close to skin without injury risk. Essential for removing tight clothing from injured areas.
+                            <div class="usage-tag">Cutting Tool</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 25 -->
+                    <div class="item-card" data-keywords="safety pin secure fastener">
+                        <div class="item-header">
+                            <div class="item-icon">25</div>
+                            <div class="item-title">
+                                <h3>Safety Pins</h3>
+                                <span class="item-quantity">18 pieces</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> For securing bandages, slings, and dressings. Can also be used to fasten triangular bandages. Ensure pins are closed securely and positioned away from the injury site.
+                            <div class="usage-tag">Securing</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 26 -->
+                    <div class="item-card" data-keywords="face shield cpr valve mask protection">
+                        <div class="item-header">
+                            <div class="item-icon">26</div>
+                            <div class="item-title">
+                                <h3>Face Shield with Valve</h3>
+                                <span class="item-quantity">1 piece</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Protective barrier for performing CPR or rescue breathing. One-way valve prevents cross-contamination. Essential for safe resuscitation. Keep accessible in emergencies.
+                            <div class="usage-tag">CPR/Rescue Breathing</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 27 -->
+                    <div class="item-card" data-keywords="emergency blanket thermal mylar shock warmth">
+                        <div class="item-header">
+                            <div class="item-icon">27</div>
+                            <div class="item-title">
+                                <h3>Emergency Blanket</h3>
+                                <span class="item-quantity">1 piece</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Reflective mylar blanket retains body heat and prevents hypothermia. Used for shock victims or anyone exposed to cold. Can also provide shade in extreme heat. Compact and lightweight.
+                            <div class="usage-tag">Temperature Control</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 28 -->
+                    <div class="item-card" data-keywords="ice pack cold compress instant swelling">
+                        <div class="item-header">
+                            <div class="item-icon">28</div>
+                            <div class="item-title">
+                                <h3>Instant Ice Pack</h3>
+                                <span class="item-quantity">2 packs</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Squeeze to activate chemical cold pack. Apply to sprains, strains, bumps, and bruises to reduce swelling and pain. No refrigeration needed. Wrap in cloth before applying to skin.
+                            <div class="usage-tag">Swelling/Pain Relief</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 29 -->
+                    <div class="item-card" data-keywords="tourniquet roller bleeding control emergency">
+                        <div class="item-header">
+                            <div class="item-icon">29</div>
+                            <div class="item-title">
+                                <h3>Tourniquet Roller</h3>
+                                <span class="item-quantity">1 roll</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> For controlling severe bleeding when direct pressure fails. Apply above the wound on limbs only. Note time of application. This is a LAST RESORT - seek emergency help immediately.
+                            <div class="usage-tag">Severe Bleeding</div>
+                        </div>
+                    </div>
+
+                    <!-- Item 30 -->
+                    <div class="item-card" data-keywords="abs box container storage">
+                        <div class="item-header">
+                            <div class="item-icon">30</div>
+                            <div class="item-title">
+                                <h3>ABS First Aid Box</h3>
+                                <span class="item-quantity">1 piece</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> High-impact plastic container that protects contents from moisture and damage. Portable with secure latch. Keep in accessible location. Check regularly for completeness and expiry dates.
+                            <div class="usage-tag">Storage</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Items Section -->
+                    <h2 style="margin-top: 30px; color: #E31E24;">Additional/Request Items</h2>
+
+                    <!-- Additional Item 1 -->
+                    <div class="item-card" data-keywords="imodium diarrhea stomach medicine">
+                        <div class="item-header">
+                            <div class="item-icon">+</div>
+                            <div class="item-title">
+                                <h3>Imodium</h3>
+                                <span class="item-quantity">As needed</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Anti-diarrheal medication for treating running stomach and digestive upset. Follow dosage instructions. Not suitable for children under 12 without medical advice.
+                            <div class="usage-tag">Digestive Relief</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Item 2 -->
+                    <div class="item-card" data-keywords="paracetamol pain fever headache medicine">
+                        <div class="item-header">
+                            <div class="item-icon">+</div>
+                            <div class="item-title">
+                                <h3>Paracetamol</h3>
+                                <span class="item-quantity">As needed</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Pain reliever and fever reducer for general aches, headaches, and mild pain. Safe for most people when used as directed. Check dosage based on age and weight.
+                            <div class="usage-tag">Pain/Fever Relief</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Item 3 -->
+                    <div class="item-card" data-keywords="aspirin heart chest pain blood thinner medicine">
+                        <div class="item-header">
+                            <div class="item-icon">+</div>
+                            <div class="item-title">
+                                <h3>Aspirin</h3>
+                                <span class="item-quantity">As needed</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Used for heart attack emergencies (chew one tablet if chest pain occurs). Also pain reliever and anti-inflammatory. Important: Not for children under 16 or people with bleeding disorders.
+                            <div class="usage-tag">Heart/Pain Relief</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Item 4 -->
+                    <div class="item-card" data-keywords="trancelicate antacid stomach indigestion medicine">
+                        <div class="item-header">
+                            <div class="item-icon">+</div>
+                            <div class="item-title">
+                                <h3>Trancelicate</h3>
+                                <span class="item-quantity">As needed</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Antacid medication for treating stomach pain, indigestion, and heartburn. Provides quick relief from acid-related discomfort. Take as directed on package.
+                            <div class="usage-tag">Stomach Pain</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Item 5 -->
+                    <div class="item-card" data-keywords="gentian violet antiseptic purple dressing wound">
+                        <div class="item-header">
+                            <div class="item-icon">+</div>
+                            <div class="item-title">
+                                <h3>Gentian Violet</h3>
+                                <span class="item-quantity">As needed</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Antiseptic dye used for treating minor skin infections, wounds, and fungal infections. Apply to clean, dry skin. Purple color allows easy identification of treated areas.
+                            <div class="usage-tag">Antiseptic Dressing</div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Item 6 -->
+                    <div class="item-card" data-keywords="procold cold flu headache medicine">
+                        <div class="item-header">
+                            <div class="item-icon">+</div>
+                            <div class="item-title">
+                                <h3>Procold</h3>
+                                <span class="item-quantity">As needed</span>
+                            </div>
+                        </div>
+                        <div class="item-description">
+                            <strong>Purpose:</strong> Cold and flu relief medication. Helps with runny nose, congestion, headache, and general cold symptoms. Follow recommended dosage for age group.
+                            <div class="usage-tag">Cold/Headache</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3>Ondo Health and Safety</h3>
+            <p>No. 5 Center Point Mall, Hatso Atomic Road, Legon - Accra</p>
+            <p>Phone: 0243 841 172 / 0247 401 201</p>
+            <p>Email: info@ondohealthandsafety.com</p>
+            <p style="margin-top: 15px; font-style: italic;">Regular inspection and maintenance provided monthly</p>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        function searchItems() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const cards = document.getElementsByClassName('item-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('.item-description').textContent.toLowerCase();
+                const keywords = card.getAttribute('data-keywords') || '';
+
+                if (title.includes(filter) || description.includes(filter) || keywords.includes(filter)) {
+                    card.style.display = '';
+                    if (filter.length > 0) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('active');
+                }
+            }
+        }
+
+        // Optional: Click to toggle description on mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.getElementsByClassName('item-card');
+            for (let card of cards) {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const desc = this.querySelector('.item-description');
+                    if (desc.style.display === 'block') {
+                        desc.style.display = 'none';
+                    } else {
+                        desc.style.display = 'block';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
